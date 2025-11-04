@@ -39,10 +39,24 @@ enum PlatformProfile
     Custom_p,
 };
 
+typedef enum CPUEPP CPUEPP_t;
+typedef enum PlatformProfile PlatformProfile_t;
+
 struct PlatformProfileChoices 
 {
     enum PlatformProfile items[PROFILES_MAX];
     size_t length;
+};
+
+struct UserProfile
+{
+    struct PlatformProfileChoices pp_choices;
+    enum PlatformProfile pp_current;
+    enum PlatformProfile pp_ac;
+    enum PlatformProfile pp_bat;
+    uint8_t charge_end_threshold;
+	int change_pp_ac;
+    int change_pp_bat; // If i use bool for it, it causes segfaults, hell why???
 };
 
 typedef bool PlatformProfileLinkedEpp;

@@ -1,24 +1,10 @@
-#include <glib-object.h>
 #include <dbus/dbus-protocol.h>
 #include <gtk/gtk.h>
-#include <glib.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <string.h>
+#include <assert.h>
+#include <stddef.h>
 
 #include "../include/types.h"
 #include "../include/platform.h"
-
-struct UserProfile
-{
-    struct PlatformProfileChoices pp_choices;
-    enum PlatformProfile pp_current;
-    enum PlatformProfile pp_ac;
-    enum PlatformProfile pp_bat;
-    uint8_t charge_end_threshold;
-	int change_pp_ac;
-    int change_pp_bat; // If i use bool for it, it causes segfaults, hell why???
-};
 
 struct UserProfile profile = {0};
 struct UserProfile new_profile = {0};
@@ -38,17 +24,12 @@ void init_user_profile()
 void on_profile_cbt_change(GtkComboBox* cb, void* cb_id) 
 {
     const char* active_id;
-    const char* combo_box_id;
-	uint32_t selected_profile;
+	int selected_profile;
 
 	active_id = gtk_combo_box_get_active_id(cb);
-	combo_box_id = (const char*) cb_id;
-
 	selected_profile = STRING_AS_PROFILE(active_id);
 
-	if (selected_profile == -1) {
-		g_printerr("on_profile_cbt_change: CRITICAL: How the hell is it -1?");
-	}
+    assert(selected_profile != -1);
 
     if (strcmp(cb_id, "power-profile-curr") == 0) {
         platform_set("PlatformProfile", DBUS_TYPE_UINT32, &selected_profile);
@@ -80,7 +61,7 @@ void ui_page_profiles_setup(GtkBuilder* b)
                 break;
         }
 
-        for (int i = 0; i < profile.pp_choices.length; i++) 
+        for (size_t i = 0; i < profile.pp_choices.length; i++) 
         {
             const char* profile_name;
             uint32_t profile_id;

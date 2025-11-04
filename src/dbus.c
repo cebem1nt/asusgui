@@ -114,8 +114,7 @@ void get_variant_value(DBusMessage* reply, int type_expected, void* dest)
 
     if (arg_type == type_expected) {
         dbus_message_iter_get_basic(&variant_itr, dest);
-    } 
-    else {
+    } else {
         g_printerr("variant_get_value: ERR - '%c' expected, but got '%c'", type_expected, arg_type);
     }
 }

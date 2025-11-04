@@ -16,8 +16,8 @@ int platform_get(const char* property, int type, void* dest);
 int platform_set(const char* property, int value_type, void* value);
 
 
-#define platform_getu(property, dest) platform_get(property, DBUS_TYPE_UINT32, dest)
+#define platform_getu(property, dest) platform_get(property, DBUS_TYPE_UINT32,  dest)
 #define platform_getb(property, dest) platform_get(property, DBUS_TYPE_BOOLEAN, dest)
-#define platform_gety(property, dest) platform_get(property, DBUS_TYPE_BYTE, dest)
+#define platform_gety(property, dest) platform_get(property, DBUS_TYPE_BYTE,    dest)
 
 #endif // ASUSD_PLATFORM_H

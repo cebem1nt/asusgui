@@ -1,5 +1,3 @@
-#include <dbus/dbus.h>
-
 #include "../include/dbus.h"
 #include "../include/types.h"
 
@@ -21,7 +19,6 @@ int platform_get(const char* property, int type, void* dest)
 
 int platform_set(const char* property, int value_type, void* value)
 {
-    DBusMessage* reply;
     asusd_set("xyz.ljones.Platform", property, value_type, value);
 
     return 0;
