@@ -17,6 +17,9 @@ $(TARGET): $(SRC)
 run: $(TARGET)
 	$(TARGET)
 
+debug: $(TARGET)
+	GTK_DEBUG=interactive $(TARGET)
+
 # Clean target
 clean:
 	rm -rf $(OUT_DIR)

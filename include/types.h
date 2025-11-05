@@ -51,19 +51,19 @@ struct PlatformProfileChoices
 struct UserProfile
 {
     struct PlatformProfileChoices pp_choices;
-    enum PlatformProfile pp_current;
-    enum PlatformProfile pp_ac;
-    enum PlatformProfile pp_bat;
-    uint8_t charge_end_threshold;
+    PlatformProfile_t pp_current;
+    PlatformProfile_t pp_ac;
+    PlatformProfile_t pp_bat;
 	int change_pp_ac;
-    int change_pp_bat; // If i use bool for it, it causes segfaults, hell why???
+    int change_pp_bat;
+    uint8_t charge_end_threshold;
 };
 
 typedef bool PlatformProfileLinkedEpp;
 typedef bool EnablePptGroup;
 
-typedef uint32_t ProfileBalancedEpp;
-typedef uint32_t ProfilePerformanceEpp;
-typedef uint32_t ProfileQuietEpp;
+typedef int ProfileBalancedEpp;
+typedef int ProfilePerformanceEpp;
+typedef int ProfileQuietEpp;
 
 #endif // ASUSD_TYPES_H

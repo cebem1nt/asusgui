@@ -42,7 +42,7 @@ int platform_get_profile_choices(struct PlatformProfileChoices* dest)
 
     while (dbus_message_iter_get_arg_type(&arr_itr) == DBUS_TYPE_UINT32) 
     {
-        uint32_t value;
+        int value;
         dbus_message_iter_get_basic(&arr_itr, &value);
         dest->items[i] = value;
         dbus_message_iter_next(&arr_itr);
