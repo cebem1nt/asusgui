@@ -1,6 +1,6 @@
 # asusgui
 
-WIP
+Status: Stalled, possibly rewrite in Vala
 
 ## TODO
 
